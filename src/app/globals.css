@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy: #1a2b3c;
+    --navy-light: #2c445c;
+    --navy-dark: #0a1526;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --burgundy: #800020;
+    --white: #ffffff;
+    --light-grey: #f4f4f4;
+    --border: #d1d5db;
+    --text-dark: #222222;
+    --text-mid: #555555;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Nuclear option: NO ROUNDED CORNERS ANYWHERE */
+  * {
+    border-radius: 0 !important;
+  }
+
+  body {
+    @apply bg-[var(--light-grey)] text-[var(--text-dark)];
+    font-family: var(--font-open-sans), sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair), serif;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  /* Sharp focus outline */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer !important;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+}
+
+.material-symbols-outlined {
+  vertical-align: middle;
+  line-height: 1;
+  font-size: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: var(--burgundy);
+  color: white;
+  font-weight: bold;
+  transition: top 0.2s;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--navy);
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--navy-dark);
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--navy-light);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #9e7309;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--navy);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background: var(--navy);
+  color: white;
+}
+
+.classic-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--navy);
+  margin-bottom: 2rem;
+  border-bottom: 4px solid var(--gold);
+  padding-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.classic-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid var(--border);
+}
+.classic-table th, .classic-table td {
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  text-align: left;
+}
+.classic-table th {
+  background: var(--navy);
+  color: white;
+  font-family: var(--font-playfair), serif;
+  font-size: 1.2rem;
+}
+.classic-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+input, textarea {
+  border: 1px solid var(--border);
+}
+
+.ql-editor {
+  min-height: 400px;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+/* Accessibility Styles */
+html.text-size-normal { font-size: 100%; }
+html.text-size-large { font-size: 115%; }
+html.text-size-xlarge { font-size: 130%; }
+
+/* Strip fixed inline font sizes from parsed rich text when zoomed */
+html.text-size-large .prose *[style*="font-size"],
+html.text-size-xlarge .prose *[style*="font-size"] {
+  font-size: inherit !important;
+}
+
+/* Strip hardcoded Word background colors to preserve design consistency */
+.prose *[style*="background-color"] {
+  background-color: transparent !important;
+}
+
+.high-contrast,
+.high-contrast * {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
+}
+
+.high-contrast img, 
+.high-contrast iframe, 
+.high-contrast video {
+  filter: grayscale(100%) contrast(120%) !important;
+}
+
+.high-contrast a {
+  text-decoration: underline !important;
+  text-decoration-color: #ffff00 !important;
+}
+
+.high-contrast button, 
+.high-contrast input, 
+.high-contrast textarea, 
+.high-contrast select {
+  border: 2px solid #ffff00 !important;
+}
+
+.high-contrast svg, 
+.high-contrast .material-symbols-outlined {
+  color: #ffff00 !important;
+}
