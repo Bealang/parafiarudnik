@@ -3,7 +3,6 @@ import { Playfair_Display, Open_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AccessibilityMenu from "@/components/AccessibilityMenu";
 
 const playfair = Playfair_Display({
   subsets: ["latin", "latin-ext"],
@@ -40,7 +39,6 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Przejdź do głównej treści
         </a>
-        <AccessibilityMenu />
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />

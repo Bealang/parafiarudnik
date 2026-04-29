@@ -84,8 +84,8 @@ export default function OgloszeniaPage() {
                 
                 {isExpanded && (
                   <div 
-                    className="p-8 prose prose-lg max-w-none break-words prose-headings:font-serif prose-headings:text-[#1a2b3c] prose-a:text-[#b8860b]"
-                    dangerouslySetInnerHTML={{ __html: item.tresc.replace(/\n/g, '<br/>') }}
+                    className="p-8 prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-[#1a2b3c] prose-a:text-[#b8860b]"
+                    dangerouslySetInnerHTML={{ __html: item.tresc.replace(/\n/g, '<br/>').replace(/&nbsp;/g, ' ') }}
                   />
                 )}
               </article>

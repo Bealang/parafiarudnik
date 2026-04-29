@@ -40,9 +40,9 @@ export default function IntencjeClient({ data }: { data: any[] }) {
               </button>
               
               {isExpanded && (
-                <div className="p-6 md:p-10 prose prose-lg break-words prose-headings:font-serif prose-headings:text-[#1a2b3c] prose-a:text-[#b8860b] max-w-none">
+                <div className="p-6 md:p-10 prose prose-lg prose-headings:font-serif prose-headings:text-[#1a2b3c] prose-a:text-[#b8860b] max-w-none">
                   {intencja.tresc ? (
-                    <div dangerouslySetInnerHTML={{ __html: intencja.tresc }} />
+                    <div dangerouslySetInnerHTML={{ __html: intencja.tresc.replace(/&nbsp;/g, ' ') }} />
                   ) : (
                     <table className="classic-table">
                       <tbody>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import db from "@/data/db.json";
 import type { Metadata } from "next";
+import OgloszenieHome from "@/components/OgloszenieHome";
 
 export const metadata: Metadata = {
   title: "Strona Główna",
@@ -18,7 +19,7 @@ function formatDate(dateStr: string) {
 
 function stripHtml(html: string) {
   if (!html) return "";
-  return html.replace(/<[^>]*>?/gm, "");
+  return html.replace(/<[^>]*>?/gm, "").replace(/&nbsp;/g, " ");
 }
 
 export default function HomePage() {
@@ -80,29 +81,10 @@ export default function HomePage() {
           <h2 className="section-title" id="ogloszenia">Ogłoszenia Duszpasterskie</h2>
           
           {lastOgloszenie && (
-            <article style={{ marginBottom: "3rem" }}>
-              <h3 style={{ fontSize: "1.75rem", marginBottom: "0.5rem" }}>
-                <Link href="/ogloszenia" className="hover:text-[var(--gold)] transition-colors text-[var(--navy)] no-underline">
-                  {lastOgloszenie.tytul}
-                </Link>
-              </h3>
-              <div style={{ color: "var(--text-mid)", fontSize: "0.95rem", marginBottom: "1.5rem", display: "flex", alignItems: "center", gap: "0.4rem", fontWeight: "bold" }}>
-                <span className="material-symbols-outlined" style={{ fontSize: "1.1rem" }}>calendar_today</span>
-                Opublikowano: {formatDate(lastOgloszenie.data)}
-              </div>
-              
-              <div 
-                className="prose prose-lg max-w-none break-words prose-headings:font-serif prose-headings:text-[#1a2b3c] prose-a:text-[#b8860b]"
-                dangerouslySetInnerHTML={{ __html: lastOgloszenie.tresc }}
-              />
-              
-              <div className="mt-8 pt-6 border-t border-[var(--border)]">
-                <Link href="/ogloszenia" className="btn-outline">
-                  <span className="material-symbols-outlined">menu_book</span>
-                  Archiwum Ogłoszeń
-                </Link>
-              </div>
-            </article>
+            <OgloszenieHome 
+              ogloszenie={lastOgloszenie} 
+              formattedDate={formatDate(lastOgloszenie.data)} 
+            />
           )}
         </div>
 
@@ -116,7 +98,7 @@ export default function HomePage() {
               Porządek Nabożeństw
             </h3>
             
-            <h4 style={{ fontSize: "1.1rem", marginBottom: "0.75rem", color: "var(--text-mid)", textTransform: "uppercase", tracking: "0.05em" }}>Niedziele i Święta</h4>
+            <h4 style={{ fontSize: "1.1rem", marginBottom: "0.75rem", color: "var(--text-mid)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Niedziele i Święta</h4>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.5rem 0" }}>
               {["7:00", "9:00", "11:00", "16:00"].map((h) => (
                 <li key={h} style={{ borderBottom: "1px solid var(--border)", padding: "0.5rem 0" }}>
@@ -125,7 +107,7 @@ export default function HomePage() {
               ))}
             </ul>
 
-            <h4 style={{ fontSize: "1.1rem", marginBottom: "0.75rem", color: "var(--text-mid)", textTransform: "uppercase", tracking: "0.05em" }}>Dni Powszednie</h4>
+            <h4 style={{ fontSize: "1.1rem", marginBottom: "0.75rem", color: "var(--text-mid)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Dni Powszednie</h4>
             <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
               <li style={{ borderBottom: "1px solid var(--border)", padding: "0.5rem 0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span className="text-[var(--text-mid)]">Rano:</span> <strong className="text-xl text-[var(--navy)]">6:45</strong>

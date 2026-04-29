@@ -22,9 +22,9 @@ export async function POST(req: Request) {
       const pdfParse = require("pdf-parse");
       const data = await pdfParse(buffer);
       // PDF-parse zwraca surowy tekst. Zamieniamy puste linie na akapity, by zachować czytelność.
-      parsedHtml = data.text
+      parsedHtml = String(data.text)
         .split(/\n\s*\n/) // Dzielenie po pustych liniach
-        .map(paragraph => `<p>${paragraph.replace(/\n/g, "<br/>")}</p>`)
+        .map((paragraph: string) => `<p>${paragraph.replace(/\n/g, "<br/>")}</p>`)
         .join("");
     } else {
       return NextResponse.json({ error: "Nieobsługiwany format pliku. Wybierz DOCX lub PDF." }, { status: 400 });

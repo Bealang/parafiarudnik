@@ -1,10 +1,11 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export default function AccessibilityMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [fontSize, setFontSize] = useState<"normal" | "large" | "xlarge">("normal");
   const [highContrast, setHighContrast] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const savedFontSize = localStorage.getItem("a11y-font-size") as any;
@@ -26,11 +27,26 @@ export default function AccessibilityMenu() {
     localStorage.setItem("a11y-contrast", String(highContrast));
   }, [fontSize, highContrast]);
 
+  // Zamknij menu po kliknięciu na zewnątrz
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
+
   return (
-    <div className="fixed top-1/2 left-0 -translate-y-1/2 z-[100]" aria-label="Narzędzia ułatwień dostępu">
+    <div className="relative" aria-label="Narzędzia ułatwień dostępu" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-[#1a2b3c] text-white p-3 border-[3px] border-l-0 border-[#b8860b] shadow-xl flex items-center justify-center hover:bg-[#b8860b] hover:text-[#1a2b3c] transition-colors group focus-visible:ring-4 focus-visible:ring-yellow-400"
+        className="text-white hover:text-[#b8860b] transition-colors p-2 flex items-center justify-center group focus-visible:ring-2 focus-visible:ring-[#b8860b] outline-none"
         aria-label={isOpen ? "Zamknij menu dostępności" : "Otwórz menu dostępności"}
         aria-expanded={isOpen}
       >
@@ -40,8 +56,8 @@ export default function AccessibilityMenu() {
       </button>
 
       <div 
-        className={`absolute top-0 left-full ml-1 bg-white border-[3px] border-[#1a2b3c] p-6 shadow-2xl transition-all duration-300 w-80 ${
-          isOpen ? "opacity-100 visible translate-x-0" : "opacity-0 invisible -translate-x-4"
+        className={`absolute top-full right-0 mt-4 bg-white border-[3px] border-[#1a2b3c] p-6 shadow-2xl transition-all duration-300 w-80 origin-top-right z-50 ${
+          isOpen ? "opacity-100 visible scale-100" : "opacity-0 invisible scale-95"
         }`}
       >
         <div className="flex justify-between items-center mb-6 border-b-[3px] border-[#b8860b] pb-3">
@@ -99,7 +115,7 @@ export default function AccessibilityMenu() {
             </button>
             <button 
               onClick={() => setHighContrast(true)}
-              className={`py-3 px-4 font-bold border-2 text-center transition-colors focus-visible:ring-4 focus-visible:ring-yellow-400 ${highContrast ? "bg-black text-yellow-300 border-yellow-300" : "bg-black text-yellow-300 border-black hover:border-yellow-300"}`}
+              className={`py-3 px-4 font-bold border-2 text-center transition-colors focus-visible:ring-4 focus-visible:ring-yellow-400 ${highContrast ? "bg-black text-yellow-300 border-yellow-300" : "bg-black text-yellow-300 hover:border-yellow-300"}`}
               aria-pressed={highContrast}
             >
               Czarno-żółty

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import AccessibilityMenu from "./AccessibilityMenu";
 
 const NAV_ITEMS = [
   { href: "/", label: "Start" },
@@ -65,30 +66,32 @@ export default function Navbar() {
             Parafia Rudnik
           </Link>
           
-          {/* Hamburger Icon -> X Animation */}
-          <button
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(!open)}
-            className="md:hidden relative w-12 h-12 flex flex-col justify-center items-center gap-[7px] text-white hover:text-[#b8860b] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#b8860b]"
-            aria-label={open ? "Zamknij menu" : "Otwórz menu"}
-          >
-            <span 
-              className={`block w-8 h-[2px] bg-current transition-all duration-300 ease-in-out origin-center ${
-                open ? "rotate-45 translate-y-[9px]" : ""
-              }`} 
-            />
-            <span 
-              className={`block h-[2px] bg-current transition-all duration-300 ease-in-out ${
-                open ? "w-0 opacity-0" : "w-8 opacity-100"
-              }`} 
-            />
-            <span 
-              className={`block w-8 h-[2px] bg-current transition-all duration-300 ease-in-out origin-center ${
-                open ? "-rotate-45 -translate-y-[9px]" : ""
-              }`} 
-            />
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <AccessibilityMenu />
+            <button
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(!open)}
+              className="relative w-12 h-12 flex flex-col justify-center items-center gap-[7px] text-white hover:text-[#b8860b] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#b8860b]"
+              aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+            >
+              <span 
+                className={`block w-8 h-[2px] bg-current transition-all duration-300 ease-in-out origin-center ${
+                  open ? "rotate-45 translate-y-[9px]" : ""
+                }`} 
+              />
+              <span 
+                className={`block h-[2px] bg-current transition-all duration-300 ease-in-out ${
+                  open ? "w-0 opacity-0" : "w-8 opacity-100"
+                }`} 
+              />
+              <span 
+                className={`block w-8 h-[2px] bg-current transition-all duration-300 ease-in-out origin-center ${
+                  open ? "-rotate-45 -translate-y-[9px]" : ""
+                }`} 
+              />
+            </button>
+          </div>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex justify-end items-center gap-1 lg:gap-4">
@@ -109,6 +112,9 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <div className="ml-2">
+              <AccessibilityMenu />
+            </div>
           </div>
         </div>
 

@@ -58,7 +58,7 @@ export default function AktualnosciClient({ data }: { data: any[] }) {
             </h2>
             
             <p style={{ fontSize: "1rem", flexGrow: 1 }}>
-              {item.tresc.slice(0, 150).replace(/<[^>]+>/g, '')}...
+              {item.tresc.replace(/&nbsp;/g, ' ').slice(0, 150).replace(/<[^>]+>/g, '')}...
             </p>
             
             <div style={{ marginTop: "1rem" }}>
